@@ -212,3 +212,135 @@
   readUrl();
   apply();
 })();
+
+/* ---------- poster gallery: coverflow + lightbox ---------- */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-coverflow]');
+  if (!root) return;
+  var stage = root.querySelector('.cf-stage');
+  var items = Array.prototype.slice.call(stage.querySelectorAll('.cf-item'));
+  var n = items.length;
+  if (!n) return;
+  var capVenue = document.querySelector('.cf-caption .venue-pill');
+  var capTitle = document.querySelector('.cf-caption .cf-title');
+  var capCount = document.querySelector('.cf-caption .cf-count');
+  var active = 0;
+
+  function wrap(i) { return ((i % n) + n) % n; }
+  function offsetOf(i) {
+    var d = i - active;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d;
+  }
+  function render() {
+    var w = stage.clientWidth;
+    var step = Math.max(70, Math.min(170, w / 6.2));
+    items.forEach(function (el, i) {
+      var d = offsetOf(i), a = Math.abs(d), s = d === 0 ? 0 : (d > 0 ? 1 : -1);
+      var x = d === 0 ? 0 : s * (step * 0.6 + a * step * 0.72);
+      var z = -a * 120;
+      var ry = -s * Math.min(a, 1) * 42;
+      var sc = 1 - Math.min(a, 4) * 0.06;
+      el.style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + ry + 'deg) scale(' + sc + ')';
+      el.style.zIndex = String(100 - a);
+      el.style.opacity = a > 3 ? '0' : String(1 - a * 0.12);
+      el.style.pointerEvents = a > 3 ? 'none' : 'auto';
+      el.classList.toggle('is-active', d === 0);
+      el.classList.toggle('is-side', d !== 0);
+      el.setAttribute('tabindex', d === 0 ? '0' : '-1');
+      el.setAttribute('aria-current', d === 0 ? 'true' : 'false');
+    });
+    var cur = items[active];
+    if (capVenue) capVenue.textContent = cur.dataset.venue;
+    if (capTitle) capTitle.textContent = cur.dataset.title;
+    if (capCount) capCount.textContent = (active + 1) + ' / ' + n;
+  }
+  function go(i) { active = wrap(i); render(); }
+
+  root.querySelector('.cf-nav.prev').addEventListener('click', function () { go(active - 1); });
+  root.querySelector('.cf-nav.next').addEventListener('click', function () { go(active + 1); });
+  items.forEach(function (el, i) {
+    el.addEventListener('click', function () {
+      if (moved) return;
+      if (i === active) openLb(i); else go(i);
+    });
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+  });
+
+  // swipe / drag
+  var sx = null, moved = false;
+  stage.addEventListener('pointerdown', function (e) { sx = e.clientX; moved = false; });
+  stage.addEventListener('pointermove', function (e) {
+    if (sx === null) return;
+    if (Math.abs(e.clientX - sx) > 40) { go(active + (e.clientX < sx ? 1 : -1)); sx = e.clientX; moved = true; }
+  });
+  window.addEventListener('pointerup', function () { sx = null; setTimeout(function () { moved = false; }, 0); });
+  window.addEventListener('resize', render);
+
+  // ---------- lightbox ----------
+  var ICON_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  var ICON_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.hidden = true;
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Poster viewer');
+  lb.innerHTML =
+    '<div class="lb-bar"><span class="lb-title"></span><div class="lb-tools">' +
+    '<span class="lb-count"></span><a class="lb-pdf" href="#" target="_blank" rel="noopener">Open PDF</a>' +
+    '<button class="lb-btn lb-close" type="button" aria-label="Close">Close ✕</button></div></div>' +
+    '<div class="lb-body"><img alt=""></div>' +
+    '<button class="lb-arrow prev" type="button" aria-label="Previous poster">' + ICON_L + '</button>' +
+    '<button class="lb-arrow next" type="button" aria-label="Next poster">' + ICON_R + '</button>';
+  document.body.appendChild(lb);
+  var lbBody = lb.querySelector('.lb-body'), lbImg = lb.querySelector('img');
+  var lastFocus = null;
+
+  function showLb(i) {
+    var el = items[i];
+    lbBody.classList.remove('zoomed');
+    lbImg.src = el.dataset.full;
+    lbImg.alt = 'Poster: ' + el.dataset.title;
+    lb.querySelector('.lb-title').textContent = el.dataset.venue + ' · ' + el.dataset.title;
+    lb.querySelector('.lb-count').textContent = (i + 1) + ' / ' + n;
+    lb.querySelector('.lb-pdf').href = el.dataset.link;
+  }
+  function openLb(i) {
+    lastFocus = document.activeElement;
+    showLb(i);
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    lb.querySelector('.lb-close').focus();
+  }
+  function closeLb() {
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  function stepLb(dir) { go(active + dir); showLb(active); }
+
+  lb.querySelector('.lb-close').addEventListener('click', closeLb);
+  lb.querySelector('.lb-arrow.prev').addEventListener('click', function () { stepLb(-1); });
+  lb.querySelector('.lb-arrow.next').addEventListener('click', function () { stepLb(1); });
+  lbBody.addEventListener('click', function (e) {
+    if (e.target !== lbImg) { closeLb(); return; }
+    var r = lbImg.getBoundingClientRect();
+    var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    var z = lbBody.classList.toggle('zoomed');
+    if (z) {
+      lbBody.scrollLeft = fx * lbBody.scrollWidth - lbBody.clientWidth / 2;
+      lbBody.scrollTop = fy * lbBody.scrollHeight - lbBody.clientHeight / 2;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') stepLb(-1);
+    else if (e.key === 'ArrowRight') stepLb(1);
+  });
+
+  render();
+})();

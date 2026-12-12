@@ -283,6 +283,8 @@ strong { font-weight: 600; color: var(--ink); }
 .stack { display: grid; gap: 18px; }
 .service-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; color: var(--ink-2); }
 .service-line .yr { font-weight: 600; color: var(--accent-ink); font-size: 13px; }
+.service-line .yr { flex: none; min-width: 74px; }
+.service-line + .service-line { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .awards-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
 .awards-list li:nth-child(2) { border-top: 0; padding-top: 0; }
 .info-card { padding: 20px 22px; }

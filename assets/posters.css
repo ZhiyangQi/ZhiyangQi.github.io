@@ -1,0 +1,174 @@
+#posters {
+  container-type: inline-size;
+  margin: 36px 0 28px;
+}
+
+.poster-heading, .poster-controls, .poster-bar, #posters .poster-pdf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.poster-heading {justify-content: space-between}
+#posters svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#posters button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+#posters button:is(:hover, :focus-visible) {background: var(--highlight)}
+.poster-count {
+  min-width: 7ch;
+  font: 13px/1.4 ui-monospace, monospace;
+  color: var(--secondary);
+  text-align: center;
+}
+
+/* All sheets share a center point; only the nearest two on each side fan out. */
+.poster-stage {
+  --sheet-height: clamp(246px, 45cqw, 360px);
+  --step: 23cqw;
+  --shrink: .15;
+  position: relative;
+  height: calc(var(--sheet-height) + 56px);
+  overflow: clip;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+}
+
+.poster-stage.wide {--step: 35cqw; --shrink: .36}
+
+#posters .poster-stage button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  height: auto;
+  background: white;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #14273b1a, 0 6px 18px #14273b1c;
+  transform: translate(-50%, -50%) translateX(calc(var(--step) * var(--offset)))
+             rotate(calc(var(--offset) * 4deg)) scale(max(.3, 1 - var(--depth) * var(--shrink)));
+  z-index: calc(4 - var(--depth));
+  opacity: calc(1 - var(--depth) * .19);
+  transition: transform .4s var(--ease), opacity .35s;
+}
+
+.poster-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: var(--sheet-height);
+  max-width: 62cqw;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+#posters .poster-stage [aria-current="true"] {
+  box-shadow: 0 0 0 1px #14273b21, 0 10px 24px #14273b26, 0 2px 5px #14273b0f;
+}
+
+#posters .poster-stage [aria-hidden="true"] {opacity: 0; pointer-events: none}
+#posters .poster-stage button:hover {opacity: 1}
+.poster-caption {
+  min-height: 86px;
+  max-width: 610px;
+  margin: auto;
+  text-align: center;
+  color: var(--ink);
+}
+.poster-venue {font-size: 16px; font-weight: 600}
+#posters .poster-pdf {display: inline-flex; gap: 2px; font-size: 13px; font-weight: 500; color: var(--link)}
+#posters .poster-pdf svg {width: 15px; height: 15px}
+.poster-caption .poster-pdf {margin-left: 8px}
+.poster-caption p {margin: 5px 0 0; line-height: 1.5; color: var(--secondary); white-space: pre-line; text-wrap: balance}
+
+body:has(#poster-viewer[open]) {overflow: hidden}
+#poster-viewer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+}
+#poster-viewer::backdrop {background: #081727c9; backdrop-filter: blur(10px)}
+#poster-viewer[open] {display: grid; grid-template-rows: auto minmax(0, 1fr)}
+.poster-bar {
+  padding: 10px 18px;
+  background: var(--page);
+  justify-content: center;
+}
+.poster-bar .poster-venue {flex: 1}
+.poster-bar .poster-controls {margin-right: auto}
+#posters .poster-bar .poster-pdf {margin: 0 6px}
+.poster-viewport {
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+  touch-action: pan-y pinch-zoom;
+}
+.poster-viewport img {
+  margin: auto;
+  max-height: 100%;
+  max-width: 100%;
+  flex: none;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.poster-viewport.zoomed {touch-action: auto}
+.poster-viewport.zoomed img {max-width: none; max-height: none; cursor: zoom-out}
+.poster-zoom svg:last-child, [aria-pressed="true"].poster-zoom svg:first-child {display: none}
+[aria-pressed="true"].poster-zoom svg:last-child {display: block}
+
+@container (max-width: 560px) {
+  .poster-stage {--step: 36cqw}
+  .poster-stage.wide {--step: 48cqw; --shrink: .5}
+  .poster-stage img {max-width: 78cqw}
+  .poster-controls, .poster-bar {gap: 6px}
+  .poster-count {font-size: 12px}
+  .poster-caption {min-height: 118px}
+  .poster-caption p {font-size: 14px}
+}
+@container (max-width: 340px) {
+  #academic-content #posters h2 {font-size: 21px}
+  .poster-heading, .poster-controls {gap: 3px}
+  .poster-count {font-size: 11px}
+  .poster-caption p {font-size: 13px}
+}
+@container (max-width: 300px) {
+  .poster-caption p {font-size: 12.5px}
+}
+@media (max-width: 580px) {
+  .poster-bar {padding: 8px; flex-wrap: wrap}
+  .poster-bar .poster-venue {flex-basis: 100%; text-align: center; font-size: 14px}
+  .poster-bar .poster-controls {margin-right: 0}
+  .poster-viewport {padding: 8px}
+}
+@media (prefers-reduced-motion: reduce) {
+  #posters .poster-stage button {transition: none}
+}

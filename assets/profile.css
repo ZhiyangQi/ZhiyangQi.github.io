@@ -1,0 +1,92 @@
+/* Local content in the original template's reading column. */
+#publications .profile-author img {object-position:100% center}
+#astronaut-btn ruby {white-space:nowrap}
+#astronaut-btn rt {font-size:max(10px,.52em);font-weight:400;color:var(--muted)}
+#astronaut-btn svg {height:15px;width:15px;align-self:flex-end;margin-bottom:.3em}
+.glass-nav {
+  flex:1;
+  max-width:434px;
+  --frost-blur:14px;
+  --frost-tint:rgba(255,255,255,.72);
+}
+.glass-nav-indicator {background:linear-gradient(145deg,#e4f5fa,#daebf5)}
+body .glass-nav a {flex:1 0 auto;padding-inline:0}
+body .glass-nav a[aria-current] {color:var(--link);font-weight:500}
+@media (max-width:560px) {
+  body .glass-nav a {font-size:12px}
+}
+@media (max-width:380px) {
+  body .glass-nav a {font-size:11px}
+}
+.news-entry img {height:1em;width:auto;margin-right:4px;vertical-align:-.12em}
+#academic-content #news > .updates .news-entry a[href] {
+  color:var(--ink);
+  font-weight:600;
+  text-decoration-color:transparent;
+}
+#academic-content #news > .updates .news-entry a[href]:is(:hover,:focus-visible) {
+  color:var(--link);
+  text-decoration-color:currentColor;
+}
+.biography p strong {font-weight:600;color:color-mix(in srgb,var(--ink) 65%,var(--secondary))}
+.biography .erato {vertical-align:-.08em}
+[data-theme="dark"] :is(.erato, img[src$="/github.svg"]) {filter:invert(1)}
+[data-theme="dark"] img[src$="/uec_logo.svg"] {filter:brightness(2.4)}
+#research-heading .section-line {flex-wrap:nowrap;gap:12px}
+#research-heading .section-line a {white-space:nowrap}
+@media (max-width:420px) {
+  #research-heading .section-line {align-items:center}
+  #research-heading .section-line h2 {font-size:22px;text-wrap:balance}
+  #research-heading .section-line a {font-size:12px}
+}
+#publications td p {margin:6px 0 0}
+.publication-authors-toggle {color:var(--secondary)}
+.publication-authors-toggle svg {width:16px;height:16px;transform:rotate(90deg)}
+.publication-authors-toggle[aria-expanded="true"] svg {transform:rotate(-90deg)}
+#funding {margin-top:36px}
+.funding-meta {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.funding-period,.funding-meta strong {white-space:nowrap}
+.funding-meta strong {margin-left:auto;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.service-row dd {display:block;font-size:15px}
+.service-row dd > * {white-space:normal;font-size:inherit}
+@media (min-width:681px) {
+  #service .service-row {grid-template-columns:28% minmax(0,1fr)}
+  .competition-photo {grid-column:3}
+}
+.competition-info span[lang] {display:inline-block}
+.competition-info p {margin:6px 0;color:var(--muted);text-wrap:pretty}
+.competition-photo .zoom-figure {
+  display:block;
+  width:132px;
+  aspect-ratio:528/320;
+  border:0;
+  border-radius:8px;
+  padding:0;
+}
+@media (max-width:680px) {
+  .service-row.competition {grid-template-columns:1fr auto;gap:8px}
+  .competition-info {grid-column:1 / -1}
+  .competition .competition-photo {grid-column:2;grid-row:1;padding-left:0}
+  .competition-photo .zoom-figure {width:108px}
+}
+#awards li {width:100%;white-space:normal;color:var(--secondary)}
+#awards time {flex-shrink:0}
+#awards ul {overflow:visible}
+.copy-notice {
+  position:fixed;
+  z-index:100;
+  left:50%;
+  bottom:32px;
+  transform:translateX(-50%);
+  padding:8px 16px;
+  color:var(--page);
+  background:var(--ink);
+  font-size:14px;
+  border-radius:8px;
+  pointer-events:none;
+}
+.copy-notice:empty {display:none}
+@media (max-width:700px) {
+  .service-row dd {font-size:14px}
+  .biography a:has(img) {white-space:normal}
+}

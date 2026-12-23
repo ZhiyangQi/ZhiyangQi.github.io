@@ -40,6 +40,7 @@ body .glass-nav a[aria-current] {color:var(--link);font-weight:500}
   #research-heading .section-line a {font-size:12px}
 }
 #publications .paper-media {align-self:center}
+#publications .portrait-figure {aspect-ratio:1223/1350;max-width:184px;margin-inline:auto}
 #publications td p {margin:6px 0 0}
 .publication-authors-toggle {color:var(--secondary)}
 .publication-authors-toggle svg {width:16px;height:16px;transform:rotate(90deg)}

@@ -37,7 +37,7 @@
       <div class="filter-top">
         <div class="results">
           <h1>Publications</h1>
-          <span class="count" aria-live="polite" id="pub-count">38</span>
+          <span class="count" aria-live="polite" id="pub-count">39</span>
         </div>
         <div class="filter-controls">
           <label class="switch"><input type="checkbox" id="first-only">First author only</label>
@@ -812,8 +812,30 @@
       </section>
 
     <section class="pub-section" data-section="preprint">
-        <div class="pub-section-head"><h2>Preprints</h2><span class="count">1</span></div>
+        <div class="pub-section-head"><h2>Preprints</h2><span class="count">2</span></div>
         <ol class="pub-list">
+        <li class="pub" id="kokorochat-m3" data-type="preprint" data-year="2026" data-topic="counseling dialogue dataset" data-first="1">
+          <div class="pub-meta"><span class="tag">arXiv</span><span class="tag first">First Author</span></div>
+          <div class="pub-title"><a href="https://arxiv.org/abs/2612.37320" class="paper-title">KokoroChat-M³: A Multimodal, Multi-Session Japanese Role-Playing Counseling Dataset with Moment-Level Client Feedback</a></div>
+          <div class="authors"><span class="me">Zhiyang Qi</span>, Fujio Toriumi, and Michimasa Inaba.</div>
+          <div class="pub-venue">arXiv:2612.37320, 2026.</div>
+          <div class="pub-actions">
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="abs-kokorochat-m3">Abstract<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="bib-kokorochat-m3">BibTeX<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <span class="actions-sep" aria-hidden="true"></span>
+            <a class="res-link" href="https://github.com/ZhiyangQi/KokoroChat-M3"><img src="images/icon/github.svg" alt="" class="res-icon">GitHub</a>
+            <a class="res-link" href="https://huggingface.co/datasets/ZhiyangQi/KokoroChat-M3"><img src="images/icon/huggingface.svg" alt="" class="res-icon">Hugging Face</a>
+            <a class="res-link" href="https://huggingface.co/datasets/ZhiyangQi/KokoroChat-M3-Video"><img src="images/icon/huggingface.svg" alt="Hugging Face " class="res-icon">Audio &amp; Video (by request)</a>
+          </div>
+          <div class="panel panel-abstract" id="abs-kokorochat-m3" hidden>Psychological counseling is a complex, evolving interactive process: clients convey their states through words, facial expressions, voice, and pauses, and change emerges over multiple sessions. However, counseling datasets involving human participants remain scarce and predominantly text-only, and the few multimodal ones cover single sessions or cannot be redistributed due to privacy concerns. We present KokoroChat-M³, a multimodal, multi-session Japanese counseling dataset with moment-level client feedback. To enable data sharing, recruited participants role-play clients following expert-revised scenarios, each holding three weekly sessions with the same professional counselor via online video calls. Since clients' moment-to-moment experiences are difficult to perceive from the outside, we obtain valuable first-person records of them, following Interpersonal Process Recall: after each session, clients review the recording and rate their state and reaction to the counselor's preceding utterance at 10 fixed and 10 self-selected time points. KokoroChat-M³ comprises 135 sessions (106 hours) from 45 clients and 16 counselors, with 2,700 rated time points. Experiments on predicting these ratings show that the task is challenging even for state-of-the-art multimodal LLMs, and demonstrate the value of KokoroChat-M³: both fine-tuning on it and drawing on the client's previous sessions improve the predictions.</div>
+          <div class="panel panel-bib" id="bib-kokorochat-m3" hidden><div class="bib-bar"><span>BibTeX</span><button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span>Copy</span></button></div><pre>@article{qi2026kokorochatm3,
+  title   = {{KokoroChat-M$^3$}: A Multimodal, Multi-Session {J}apanese Role-Playing Counseling Dataset with Moment-Level Client Feedback},
+  author  = {Qi, Zhiyang and Toriumi, Fujio and Inaba, Michimasa},
+  journal = {arXiv preprint arXiv:2612.37320},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.37320}
+}</pre></div>
+        </li>
         <li class="pub" id="drc2023" data-type="preprint" data-year="2023" data-topic="dialogue" data-first="0">
           <div class="pub-meta"><span class="tag">arXiv</span></div>
           <div class="pub-title"><a href="https://arxiv.org/abs/2312.12808" class="paper-title">Enhancing Consistency in Multimodal Dialogue System Using LLM with Dialogue Scenario</a></div>
